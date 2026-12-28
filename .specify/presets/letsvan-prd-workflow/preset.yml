@@ -1,0 +1,25 @@
+schema_version: "1.0"
+
+preset:
+  id: "letsvan-prd-workflow"
+  name: "Letsvan PRD Workflow"
+  version: "2.0.0"
+  description: "specify 双输入源：企微PRD链接(prd-read) + 本地方案文档，整合生成 spec"
+  author: "zhaohaining"
+  license: "MIT"
+
+requires:
+  speckit_version: ">=1.0.4"
+
+provides:
+  templates:
+    - type: "command"
+      name: "speckit.specify"
+      file: "commands/speckit.specify.md"
+      description: "Specify 双源输入：企微PRD + 本地方案文档"
+      replaces: "speckit.specify"
+    - type: "command"
+      name: "speckit.clarify"
+      file: "commands/speckit.clarify.md"
+      description: "Clarify 强制使用 grill-with-docs（grilling + domain-modeling）"
+      replaces: "speckit.clarify"

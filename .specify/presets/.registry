@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "presets": {
+    "letsvan-prd-workflow": {
+      "version": "2.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:daceaadeb1b461e2bd8997045c2f2120dfc1e10f0c8de630ccba0768931b83ad",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "codex": [
+          "speckit.specify",
+          "speckit.clarify"
+        ],
+        "claude": [
+          "speckit.specify",
+          "speckit.clarify"
+        ]
+      },
+      "registered_skills": {
+        "codex": [
+          "speckit-specify",
+          "speckit-clarify"
+        ],
+        "claude": [
+          "speckit-specify",
+          "speckit-clarify"
+        ]
+      },
+      "installed_at": "2026-12-28T03:15:20.099081+00:00"
+    }
+  }
+}

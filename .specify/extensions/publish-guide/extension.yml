@@ -1,0 +1,24 @@
+schema_version: "1.0"
+
+extension:
+  id: publish-guide
+  name: "Publish Guide Generator"
+  version: "1.0.0"
+  description: "Converge 完成后，基于提测文档生成上线发布操作步骤"
+  author: zhaohaining
+  repository: local
+  license: MIT
+
+requires:
+  speckit_version: ">=0.9.0"
+
+provides:
+  commands:
+    - name: speckit.publish-guide.generate
+      file: commands/speckit.publish-guide.md
+      description: "Generate publish guide from release notes"
+
+tags:
+  - "publish"
+  - "deployment"
+  - "documentation"

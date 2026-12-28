@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "extensions": {
+    "code-review": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:5dd070593deea29bd2b5b78490fbd64e902e7c12da54657fcc34def0fdea1190",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "codex": [
+          "speckit.code-review.review"
+        ],
+        "claude": [
+          "speckit.code-review.review"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-28T03:15:20.364001+00:00"
+    },
+    "release-notes": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:90c5c459bd51c17160f7128691288693986a868b614163529632d3c918a01ceb",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "codex": [
+          "speckit.release-notes.generate"
+        ],
+        "claude": [
+          "speckit.release-notes.generate"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-28T03:15:20.617661+00:00"
+    },
+    "publish-guide": {
+      "version": "1.0.0",
+      "source": "local",
+      "manifest_hash": "sha256:c4dd861404d83a7d5b9f3c4a10ebbcdf167b8e79e6d60bc84a7e44a691970a42",
+      "enabled": true,
+      "priority": 10,
+      "registered_commands": {
+        "codex": [
+          "speckit.publish-guide.generate"
+        ],
+        "claude": [
+          "speckit.publish-guide.generate"
+        ]
+      },
+      "registered_skills": [],
+      "installed_at": "2026-12-28T03:15:20.869899+00:00"
+    }
+  }
+}

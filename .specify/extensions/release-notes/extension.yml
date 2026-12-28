@@ -1,0 +1,24 @@
+schema_version: "1.0"
+
+extension:
+  id: release-notes
+  name: "Release Notes Generator"
+  version: "1.0.0"
+  description: "Converge 完成后，自动从 spec/plan/contracts 提取信息，生成提测文档"
+  author: zhaohaining
+  repository: local
+  license: MIT
+
+requires:
+  speckit_version: ">=0.9.0"
+
+provides:
+  commands:
+    - name: speckit.release-notes.generate
+      file: commands/speckit.release-notes.md
+      description: "Generate release notes from spec artifacts"
+
+tags:
+  - "release"
+  - "test"
+  - "documentation"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "PRD Read"
+  short_description: "读取企微需求文档并转为 Markdown"
+  default_prompt: "使用 $prd-read 读取这个企业微信 PRD 链接，并转换为标准 Markdown。"

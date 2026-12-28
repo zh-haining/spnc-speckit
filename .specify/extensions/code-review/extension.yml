@@ -1,0 +1,24 @@
+schema_version: "1.0"
+
+extension:
+  id: code-review
+  name: "Code Review"
+  version: "1.0.0"
+  description: "Implement 完成后，用指定的 code review skill 检查代码质量，输出分级问题清单"
+  author: zhaohaining
+  repository: local
+  license: MIT
+
+requires:
+  speckit_version: ">=0.9.0"
+
+provides:
+  commands:
+    - name: speckit.code-review.review
+      file: commands/speckit.review.md
+      description: "Review 本次 implement 生成的代码，对照 spec/tasks 输出问题清单"
+
+tags:
+  - "review"
+  - "code-quality"
+  - "implement"
