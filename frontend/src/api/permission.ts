@@ -1,0 +1,20 @@
+import { api } from './client';
+export const permissionApi = {
+  menus: () => api.get('/permissions/menus'),
+  allMenus: () => api.get('/permissions/all-menus'),
+  roles: () => api.get('/permissions/roles'),
+  effective: () => api.get('/permissions/effective'),
+  createMenu: (body: unknown) => api.post('/permissions/manage/menus', body),
+  updateMenu: (id: number, body: unknown) => api.put(`/permissions/manage/menus/${id}`, body),
+  disableMenu: (id: number) => api.delete(`/permissions/manage/menus/${id}`),
+  restoreMenu: (id: number) => api.post(`/permissions/manage/menus/${id}/restore`),
+  createRole: (body: unknown) => api.post('/permissions/manage/roles', body),
+  updateRole: (id: number, body: unknown) => api.put(`/permissions/manage/roles/${id}`, body),
+  disableRole: (id: number) => api.delete(`/permissions/manage/roles/${id}`),
+  restoreRole: (id: number) => api.post(`/permissions/manage/roles/${id}/restore`),
+  matrix: (roleId: number) => api.get(`/permissions/manage/matrix/${roleId}`),
+  setMatrix: (body: unknown) => api.post('/permissions/manage/matrix', body),
+  userRoles: (userId: number) => api.get(`/permissions/user-roles/${userId}`),
+  addUserRole: (userId: number, roleId: number) => api.post(`/permissions/user-roles/${userId}/${roleId}`),
+  removeUserRole: (userId: number, roleId: number) => api.delete(`/permissions/user-roles/${userId}/${roleId}`),
+};

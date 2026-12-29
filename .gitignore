@@ -38,3 +38,12 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+# SPNC application artifacts
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/target/
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+.env*
+!.env.example

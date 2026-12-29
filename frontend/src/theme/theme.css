@@ -1,0 +1,145 @@
+:root {
+  --spnc-bg: #f4f8fc;
+  --spnc-surface: #ffffff;
+  --spnc-surface-muted: #f7fbff;
+  --spnc-text: #172033;
+  --spnc-muted: #64748b;
+  --spnc-border: #dce7f2;
+  --spnc-border-strong: #b9cbe0;
+  --spnc-primary: #2563eb;
+  --spnc-primary-soft: #edf5ff;
+  --spnc-sidebar: #ffffff;
+  --spnc-sidebar-muted: #6b7d95;
+  --spnc-sidebar-active: #eaf3ff;
+  --spnc-success: #16803c;
+  --spnc-warning: #b45309;
+  --el-color-primary: #2563eb;
+  --el-color-primary-light-3: #3b82f6;
+  --el-color-primary-light-5: #60a5fa;
+  --el-color-primary-light-7: #bfdbfe;
+  --el-color-primary-light-8: #dbeafe;
+  --el-color-primary-light-9: #eff6ff;
+  --el-border-radius-base: 7px;
+  --el-border-radius-small: 6px;
+  --el-border-radius-round: 999px;
+}
+
+:root[data-theme='dark'] {
+  --spnc-bg: #0b1220;
+  --spnc-surface: #111a2b;
+  --spnc-surface-muted: #162235;
+  --spnc-text: #e5edf8;
+  --spnc-muted: #9aabc1;
+  --spnc-border: #26364d;
+  --spnc-border-strong: #3d526d;
+  --spnc-primary: #60a5fa;
+  --spnc-primary-soft: #172d4b;
+  --spnc-sidebar: #101a2c;
+  --spnc-sidebar-muted: #91a4bd;
+  --spnc-sidebar-active: #1e3a5f;
+  --spnc-success: #4ade80;
+  --spnc-warning: #f59e0b;
+  --el-color-primary: #60a5fa;
+  --el-color-primary-light-3: #93c5fd;
+  --el-color-primary-light-5: #bfdbfe;
+  --el-color-primary-light-7: #dbeafe;
+  --el-color-primary-light-8: #172d4b;
+  --el-color-primary-light-9: #13243b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--spnc-bg);
+  color: var(--spnc-text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    'Noto Sans SC',
+    'PingFang SC',
+    Helvetica,
+    Arial,
+    sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.el-card {
+  border: 1px solid var(--spnc-border);
+  border-radius: 8px;
+  background: var(--spnc-surface);
+  box-shadow: 0 4px 14px rgb(48 87 128 / 5%);
+}
+
+.el-card__header {
+  padding: 16px 18px;
+  border-bottom-color: var(--spnc-border);
+}
+
+.el-button {
+  font-weight: 600;
+}
+
+.el-table {
+  --el-table-border-color: var(--spnc-border);
+  --el-table-header-text-color: var(--spnc-muted);
+  --el-table-text-color: var(--spnc-text);
+  --el-table-header-bg-color: var(--spnc-surface-muted);
+  --el-table-row-hover-bg-color: var(--spnc-primary-soft);
+}
+
+.el-table th.el-table__cell {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.el-dialog {
+  border: 1px solid var(--spnc-border);
+  border-radius: 10px;
+  box-shadow: 0 20px 56px rgb(15 23 42 / 18%);
+}
+
+.el-input__wrapper,
+.el-select .el-input__wrapper {
+  box-shadow: 0 0 0 1px var(--spnc-border) inset;
+}
+
+.el-input__wrapper:hover,
+.el-select .el-input__wrapper:hover {
+  box-shadow: 0 0 0 1px var(--spnc-border-strong) inset;
+}
+
+.el-input__wrapper.is-focus,
+.el-select .el-input.is-focus .el-input__wrapper {
+  box-shadow: 0 0 0 1px var(--spnc-primary) inset, 0 0 0 3px rgb(37 99 235 / 12%);
+}
+
+:root[data-theme='dark'] .el-card,
+:root[data-theme='dark'] .el-dialog {
+  background: var(--spnc-surface);
+  border-color: var(--spnc-border);
+}
+
+:root[data-theme='dark'] .el-table {
+  --el-table-header-text-color: #9aabc1;
+  --el-table-text-color: #e5edf8;
+  --el-table-header-bg-color: #162235;
+}

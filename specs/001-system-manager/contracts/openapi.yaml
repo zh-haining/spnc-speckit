@@ -1,0 +1,122 @@
+openapi: 3.1.0
+info:
+  title: SPNC 管理系统 API
+  version: 0.2.0
+  description: 单公司用户模型：普通用户通过 t_sys_user_role 获得角色菜单权限；平台管理员只管理公司和公司管理员。
+servers:
+  - url: /api
+security:
+  - sessionCookie: []
+tags:
+  - name: Auth
+  - name: Companies
+  - name: Users
+  - name: Organization
+  - name: Permissions
+  - name: Theme
+  - name: Audit
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      summary: 使用公司编码、用户名或手机号登录（平台管理员可省略公司编码）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LoginRequest' }
+      responses:
+        '200': { $ref: '#/components/responses/EntityResponse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /auth/me:
+    get:
+      tags: [Auth]
+      summary: 获取当前会话用户及公司归属
+      responses:
+        '200': { $ref: '#/components/responses/EntityResponse' }
+  /auth/refresh:
+    post:
+      tags: [Auth]
+      summary: 刷新会话
+      responses:
+        '200': { description: 刷新成功 }
+  /auth/logout:
+    post:
+      tags: [Auth]
+      summary: 注销会话
+      responses:
+        '204': { description: 注销成功 }
+  /companies:
+    get: { tags: [Companies], summary: 查询公司（平台管理员）, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+    post:
+      tags: [Companies]
+      summary: 创建公司（平台管理员）
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyWrite' } } } }
+      responses: { '201': { $ref: '#/components/responses/EntityResponse' } }
+  /companies/{companyId}:
+    parameters: [{ $ref: '#/components/parameters/CompanyId' }]
+    get: { tags: [Companies], summary: 查询公司, responses: { '200': { $ref: '#/components/responses/EntityResponse' } } }
+    put:
+      tags: [Companies]
+      summary: 修改公司（平台管理员）
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyWrite' } } } }
+      responses: { '200': { $ref: '#/components/responses/EntityResponse' } }
+    delete: { tags: [Companies], summary: 停用公司（平台管理员）, responses: { '204': { description: 已停用 } } }
+  /users:
+    get: { tags: [Users], summary: 查询当前公司用户, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+    post:
+      tags: [Users]
+      summary: 创建当前公司用户（公司管理员）
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/UserWrite' } } } }
+      responses: { '201': { $ref: '#/components/responses/EntityResponse' } }
+  /users/{userId}:
+    parameters: [{ $ref: '#/components/parameters/UserId' }]
+    put: { tags: [Users], summary: 修改当前公司用户, requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/UserWrite' } } } }, responses: { '200': { $ref: '#/components/responses/EntityResponse' } } }
+    delete: { tags: [Users], summary: 停用当前公司用户, responses: { '204': { description: 已停用 } } }
+  /users/company-admins:
+    get: { tags: [Users], summary: 查询公司管理员（平台管理员）, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+    post:
+      tags: [Users]
+      summary: 创建公司管理员（平台管理员）
+      requestBody: { required: true, content: { application/json: { schema: { $ref: '#/components/schemas/CompanyAdminWrite' } } } }
+      responses: { '201': { $ref: '#/components/responses/EntityResponse' } }
+  /organization/departments:
+    get: { tags: [Organization], summary: 查询当前公司部门, responses: { '200': { $ref: '#/components/responses/EntityResponse' } } }
+    post: { tags: [Organization], summary: 创建部门, responses: { '201': { $ref: '#/components/responses/EntityResponse' } } }
+  /organization/positions:
+    get: { tags: [Organization], summary: 查询当前公司岗位, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+    post: { tags: [Organization], summary: 创建岗位, responses: { '201': { $ref: '#/components/responses/EntityResponse' } } }
+  /permissions/effective:
+    get: { tags: [Permissions], summary: 查询当前用户有效菜单和 CRUD 权限, responses: { '200': { $ref: '#/components/responses/EntityResponse' } } }
+  /permissions/roles:
+    get: { tags: [Permissions], summary: 查询当前公司角色, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+  /permissions/all-menus:
+    get: { tags: [Permissions], summary: 查询当前公司菜单, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+  /permissions/user-roles/{userId}:
+    parameters: [{ $ref: '#/components/parameters/UserId' }]
+    get: { tags: [Permissions], summary: 查询用户角色, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+  /theme:
+    get: { tags: [Theme], summary: 获取当前公司主题, responses: { '200': { $ref: '#/components/responses/EntityResponse' } } }
+    put: { tags: [Theme], summary: 设置当前公司主题, responses: { '200': { $ref: '#/components/responses/EntityResponse' } } }
+  /audit-logs:
+    get: { tags: [Audit], summary: 按权限查询审计日志, responses: { '200': { $ref: '#/components/responses/PagedResponse' } } }
+components:
+  securitySchemes:
+    sessionCookie: { type: apiKey, in: cookie, name: SESSION }
+  parameters:
+    CompanyId: { name: companyId, in: path, required: true, schema: { type: integer, format: int64 } }
+    UserId: { name: userId, in: path, required: true, schema: { type: integer, format: int64 } }
+  responses:
+    Unauthorized: { description: 未认证, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+    Forbidden: { description: 无权限, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorResponse' } } } }
+    EntityResponse: { description: 成功, content: { application/json: { schema: { $ref: '#/components/schemas/ApiResponse' } } } }
+    PagedResponse: { description: 成功, content: { application/json: { schema: { $ref: '#/components/schemas/PageResponse' } } } }
+  schemas:
+    ApiResponse: { type: object, required: [requestId, data], properties: { requestId: { type: string }, data: {} } }
+    PageResponse: { type: object, required: [requestId, data], properties: { requestId: { type: string }, data: { type: object } } }
+    ErrorResponse: { type: object, required: [requestId, code, message], properties: { requestId: { type: string }, code: { type: string }, message: { type: string } } }
+    LoginRequest: { type: object, required: [account, password], properties: { companyCode: { type: string, description: 公司用户必填，平台管理员省略 }, account: { type: string }, password: { type: string, minLength: 8, format: password } } }
+    CompanyWrite: { type: object, required: [code, name], properties: { code: { type: string }, name: { type: string }, status: { type: string, enum: [ENABLED, DISABLED] } } }
+    UserWrite: { type: object, required: [username, passwordHash], properties: { username: { type: string }, phone: { type: string, nullable: true }, passwordHash: { type: string, format: password }, status: { type: string, enum: [ENABLED, DISABLED] } } }
+    CompanyAdminWrite: { allOf: [{ $ref: '#/components/schemas/UserWrite' }, { type: object, required: [companyId], properties: { companyId: { type: integer, format: int64 } } }] }

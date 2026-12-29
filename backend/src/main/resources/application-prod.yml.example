@@ -1,0 +1,16 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+  session:
+    timeout: ${SESSION_TIMEOUT:30m}
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true
